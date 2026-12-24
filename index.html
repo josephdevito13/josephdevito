@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Joseph DeVito, UX Designer in New York</title>
 <meta name="description" content="Joseph DeVito is a UX designer in New York City. He builds AI phone and chat bots and works on design operations for New York State agencies.">
-<meta name="theme-color" content="#1d5792">
+<meta name="theme-color" content="#2454ff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Joseph DeVito, UX Designer in New York">
-<meta property="og:description" content="AI phone and chat bots, design operations and side projects.">
+<meta property="og:description" content="I make government services easier to talk to.">
 <meta property="og:url" content="https://josephdevito13.github.io/josephdevito/">
 <meta property="og:image" content="https://josephdevito13.github.io/josephdevito/assets/img/joseph.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5792'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='9' r='2.6'/%3E%3Ccircle cx='16' cy='9' r='2.6'/%3E%3Ccircle cx='23' cy='9' r='2.6'/%3E%3Ccircle cx='9' cy='16' r='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6'/%3E%3Ccircle cx='23' cy='16' r='2.6'/%3E%3Ccircle cx='16' cy='23' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232454ff'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='9' r='2.6'/%3E%3Ccircle cx='16' cy='9' r='2.6'/%3E%3Ccircle cx='23' cy='9' r='2.6'/%3E%3Ccircle cx='9' cy='16' r='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6'/%3E%3Ccircle cx='23' cy='16' r='2.6'/%3E%3Ccircle cx='16' cy='23' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -22,18 +22,11 @@
 <header class="bar">
   <a class="name" href="#top" translate="no">Joseph DeVito</a>
   <nav aria-label="Sections">
-    <a href="#bots">Bots</a>
-    <a href="#operations">Operations</a>
-    <a href="#side-projects">Side projects</a>
-    <a href="#security">Security</a>
+    <a href="#work">Work</a>
     <a href="#resume">Résumé</a>
     <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a class="hide-s" href="#contact">Contact</a>
   </nav>
-  <a class="to-menu" href="#menu">Main menu</a>
-  <button class="theme" type="button" id="theme" aria-label="Switch color theme">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
-  </button>
 </header>
 
 <main id="main">
@@ -41,155 +34,99 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="intro">
-      <h1>Joseph DeVito is a UX designer making government easier to talk to.</h1>
-      <p>At New York State ITS, I build AI phone and chat bots and work on design operations across state agencies.</p>
+      <h1>Hi, I’m Joe.<br>I design services people can talk&nbsp;to.</h1>
+      <p>UX designer in New York City</p>
+      <a class="btn" href="#work">See my work</a>
     </div>
-    <img class="portrait" src="assets/img/joseph.jpg" width="600" height="450" fetchpriority="high" alt="Joseph DeVito, smiling in a dark suit, seated in a cream armchair">
-    <nav class="menu" id="menu" aria-labelledby="menu-title">
-      <div class="menu-head">
-        <h2 id="menu-title">Press a number to look around.</h2>
-        <div class="menu-options">
-          <button type="button" class="switch" id="keys-switch" aria-pressed="true">Number keys <span>on</span></button>
-          <button type="button" class="switch" id="tone-switch" aria-pressed="false">Key tones <span>off</span></button>
-        </div>
-      </div>
-      <ul class="keypad">
-        <li><a class="key" href="#bots" data-key="1"><b>1</b><span>AI phone and chat bots</span></a></li>
-        <li><a class="key" href="#operations" data-key="2"><b>2</b><span>Design operations</span></a></li>
-        <li><a class="key" href="#side-projects" data-key="3"><b>3</b><span>Side projects</span></a></li>
-        <li><a class="key" href="#security" data-key="4"><b>4</b><span>Security research</span></a></li>
-        <li><a class="key" href="#resume" data-key="5"><b>5</b><span>Résumé</span></a></li>
-        <li><a class="key" href="#about" data-key="6"><b>6</b><span>About me</span></a></li>
-        <li class="zero"><a class="key" href="#contact" data-key="0"><b>0</b><span>Talk to a person</span></a></li>
-      </ul>
-    </nav>
+    <img src="assets/img/joseph-cutout.webp" width="643" height="822" fetchpriority="high" alt="Joseph DeVito, smiling in a dark suit, seated in a cream armchair">
   </div>
 </section>
 
-<section class="bots" id="bots" aria-labelledby="bots-h">
-  <div class="wrap">
-    <div class="lead">
-      <h2 id="bots-h" tabindex="-1">Bots that pick up when New&nbsp;Yorkers call</h2>
-      <p>I design and deploy chatbots and phone bots for state agencies in Dialogflow CX, with BigQuery, SQL and JSON behind them. I’ve deployed 5+ so far.</p>
-    </div>
+<section class="work wrap" id="work" aria-labelledby="work-h">
+  <h2 id="work-h">Work</h2>
+  <div class="panels">
 
-    <div class="demo" id="demo">
-      <div class="call">
-        <h3>Try a call</h3>
-        <p class="note">A simplified demo made for this page, with a fictional agency. It is not a live state system.</p>
+    <article class="panel bots">
+      <div class="panel-text">
+        <h3>Phone and chat bots for New York State</h3>
+        <p>I’ve deployed 5+ AI bots for state agencies, including the DMV phone line.</p>
+        <details>
+          <summary>More about the bots</summary>
+          <p>I build them in Dialogflow CX with BigQuery, SQL and JSON. The DMV bot combines scripted and generative AI flows to automate high-volume calls statewide.</p>
+          <p>I also prototyped a generative AI bot for OTDA that answers from the agency’s own policy documents.</p>
+        </details>
+      </div>
+      <div class="demo">
         <div class="transcript" id="transcript" aria-live="polite">
-          <p class="bot"><span class="who">Bot</span>Thanks for calling. I’m an automated assistant. How can I help?</p>
-          <p class="caller"><span class="who">Caller</span>I need to move my appointment.</p>
-          <p class="bot"><span class="who">Bot</span>I can do that. What’s your six-digit confirmation number? You can say it or key it in.</p>
+          <p class="caller"><span class="sr">Caller: </span>What do I have to bring?</p>
+          <p class="bot"><span class="sr">Bot: </span>A photo ID and proof of address. Want the full list by text?</p>
         </div>
+        <p class="why" id="why" aria-live="polite">People ask this in endless ways, so AI writes the reply, using only approved pages.</p>
         <div class="says" role="group" aria-label="Choose what the caller says">
-          <button type="button" data-call="move" aria-pressed="true">“I need to move my appointment.”</button>
-          <button type="button" data-call="bring" aria-pressed="false">“What do I have to bring?”</button>
-          <button type="button" data-call="mumble" aria-pressed="false">“Uh, the thing with the, um…”</button>
-          <button type="button" data-call="person" aria-pressed="false">“Just let me talk to someone.”</button>
+          <button type="button" data-call="bring" aria-pressed="true">Ask a question</button>
+          <button type="button" data-call="mumble" aria-pressed="false">Mumble</button>
+          <button type="button" data-call="person" aria-pressed="false">Ask for a person</button>
         </div>
-      </div>
-      <div class="behind" id="behind" aria-live="polite">
-        <h3>The design decision</h3>
-        <p class="path" id="path">Scripted path</p>
-        <p id="why">Changing a booking has to be exact, so every step is fixed and can be tested. The caller can speak or use the keypad.</p>
-      </div>
-    </div>
-
-    <div class="bot-work">
-      <article>
-        <h3>NYS DMV phone bot</h3>
-        <p>I engineered the DMV phone bot, combining deterministic and generative AI flows to automate high-volume call center interactions statewide.</p>
-      </article>
-      <article>
-        <h3>OTDA playbook bot</h3>
-        <p>A generative AI prototype using Dialogflow CX’s language model features. It explores flexible answers grounded in the agency’s own policy documents.</p>
-      </article>
-      <article>
-        <h3>How the work runs</h3>
-        <p>I partner with agency stakeholders, developers and project managers through repeated rounds of design, testing and deployment. I also contributed to the Verizon call center setup behind the phone bots.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="ops" id="operations" aria-labelledby="ops-h">
-  <div class="wrap">
-    <h2 id="ops-h" tabindex="-1">The work that lets design teams work</h2>
-    <article class="ops-row big">
-      <h3>$1.25M+ in design and research software</h3>
-      <div>
-        <p>I helped lead procurement and rollout of Figma, Monday.com, Smartling, Google Analytics and more across multiple state agencies. That covered vendor evaluation, contract negotiation, single sign-on setup and launch.</p>
-        <p>I was also project manager for the Google Analytics 4 and Qualtrics deployments.</p>
+        <p class="note">A demo made for this page, not a live state system.</p>
       </div>
     </article>
-    <article class="ops-row">
-      <h3>HR onboarding without the manual routing</h3>
-      <div>
-        <p>I designed and deployed a Power Automate pipeline that moves each request between three systems on its own, which sped up onboarding at ITS.</p>
-        <ol class="flow">
-          <li><strong>Alchemer</strong><span>Takes in the survey</span></li>
-          <li><strong>Outlook</strong><span>Notifies the right people</span></li>
-          <li><strong>SharePoint</strong><span>Keeps the list current</span></li>
-        </ol>
-      </div>
+
+    <article class="panel ops">
+      <p class="figure">$1.25M+</p>
+      <h3>Tools that design teams rely on</h3>
+      <p>I helped lead the purchase and rollout of Figma, Monday.com, Smartling and more across state agencies.</p>
+      <details>
+        <summary>More about design operations</summary>
+        <p><strong>HR automation.</strong> I built a pipeline from Alchemer to Outlook to SharePoint that removed manual routing and sped up onboarding.</p>
+        <p><strong>Accessibility.</strong> I audit public state websites against WCAG 2.0 and 2.1 Level AA and coordinate the fixes.</p>
+        <p><strong>Translation.</strong> I help manage multilingual content workflows for agencies.</p>
+      </details>
     </article>
-    <div class="ops-pair">
-      <article>
-        <h3>Accessibility audits</h3>
-        <p>I audit public-facing New York State websites against WCAG 2.0 and 2.1 Level AA, document the barriers and coordinate fixes with development teams.</p>
-      </article>
-      <article>
-        <h3>Translation as a Service</h3>
-        <p>I help manage the multilingual content workflows that agencies use to meet language access requirements on their public-facing products.</p>
-      </article>
-    </div>
-  </div>
-</section>
 
-<section class="side" id="side-projects" aria-labelledby="side-h">
-  <div class="wrap">
-    <h2 id="side-h" tabindex="-1">My mom and I grew a food channel to 700,000 followers.</h2>
-    <div class="side-story">
-      <p><strong translate="no">@AyoMamaOck</strong> is rooted in Staten Island cooking and culture, and has more than 20.5 million likes on TikTok. We handled strategy, production, audience growth and brand deals ourselves.</p>
-      <p>Sponsors included Olipop, Arizona, Truff, Dan-O’s Seasoning and Banza Pasta. Music artists also paid to have their songs featured.</p>
-      <p><a class="link" href="https://www.tiktok.com/@ayomamaock" target="_blank" rel="noopener">Watch @AyoMamaOck on TikTok</a></p>
-    </div>
-    <div class="built">
-      <article>
-        <h3>Training HQ</h3>
-        <p>A dashboard I built in HTML, CSS and JavaScript for a 20-week half marathon plan. It tracks activities, weekly mileage and personal records.</p>
-        <p><a class="link" href="https://github.com/josephdevito13/TrainingHQ" target="_blank" rel="noopener">See the Training HQ code</a></p>
-      </article>
-      <article>
-        <h3>Personal Finance OS</h3>
-        <p>A spreadsheet system I use to follow net worth, investments, loan income and monthly spending across accounts. I update it as my goals change.</p>
-      </article>
-    </div>
-  </div>
-</section>
+    <article class="panel food">
+      <p class="figure">700K+</p>
+      <h3>A food channel with my mom</h3>
+      <p>We grew <span translate="no">@AyoMamaOck</span> from Staten Island to 700K+ followers and 20.5M+ likes on TikTok.</p>
+      <details>
+        <summary>More about the channel</summary>
+        <p>We handled strategy, production and brand deals ourselves, with sponsors including Olipop, Arizona, Truff, Dan-O’s Seasoning and Banza Pasta.</p>
+        <p><a href="https://www.tiktok.com/@ayomamaock" target="_blank" rel="noopener">Watch on TikTok</a></p>
+      </details>
+    </article>
 
-<section class="security" id="security" aria-labelledby="sec-h">
-  <div class="wrap sec-grid">
-    <figure>
+    <article class="panel security">
       <img src="assets/img/cyber-912-team.jpg" width="600" height="450" loading="lazy" alt="Joseph and four others at a conference table in front of an Atlantic Council backdrop">
-      <figcaption>Cyber 9/12 Strategy Challenge, Washington, D.C.</figcaption>
-    </figure>
-    <div>
-      <h2 id="sec-h" tabindex="-1">I learned security by thinking like the attacker</h2>
-      <h3>Evil Twin Wi-Fi simulation</h3>
-      <p>As a research intern at UAlbany, I built a working fake “Starbucks_WiFi” network with a Wi-Fi Pineapple Mark VII to show how easily credentials can be captured. I presented it at the CEHC Showcase and to UAlbany’s president, Havidán Rodríguez. News 10 Albany covered it.</p>
-      <h3>Cyber 9/12 Strategy Challenge</h3>
-      <p>I represented UAlbany in the Atlantic Council’s national cyber policy competition. Two judges nominated our team for Best Oral Presentation.</p>
-    </div>
+      <div class="panel-text">
+        <h3>Security, from the attacker’s side</h3>
+        <p>I built a fake Wi-Fi network to show how easily passwords are stolen. News 10 Albany covered it.</p>
+        <details>
+          <summary>More about security</summary>
+          <p>I ran the Evil Twin simulation with a Wi-Fi Pineapple Mark VII as a UAlbany research intern, and presented it to the university’s president, Havidán Rodríguez.</p>
+          <p>At the Atlantic Council’s Cyber 9/12 Strategy Challenge, two judges nominated our team for Best Oral Presentation.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="panel training">
+      <svg viewBox="0 0 520 250" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="10" width="500" height="230" rx="115"/><rect x="34" y="34" width="452" height="182" rx="91"/><rect x="58" y="58" width="404" height="134" rx="67"/><rect x="82" y="82" width="356" height="86" rx="43"/><path d="M260 168v72" stroke-width="6"/></svg>
+      <h3>Training HQ</h3>
+      <p>A running dashboard I built for a 20-week half marathon plan.</p>
+      <p><a href="https://github.com/josephdevito13/TrainingHQ" target="_blank" rel="noopener">See the code</a></p>
+    </article>
+
+    <article class="panel money">
+      <svg viewBox="0 0 400 250" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 181v24a56 18 0 0 0 112 0v-24"/><path d="M4 157v24a56 18 0 0 0 112 0v-24"/><ellipse cx="60" cy="157" rx="56" ry="18"/><path d="M140 181v24a56 18 0 0 0 112 0v-24"/><path d="M140 157v24a56 18 0 0 0 112 0v-24"/><path d="M140 133v24a56 18 0 0 0 112 0v-24"/><path d="M140 109v24a56 18 0 0 0 112 0v-24"/><ellipse cx="196" cy="109" rx="56" ry="18"/><path d="M276 181v24a56 18 0 0 0 112 0v-24"/><path d="M276 157v24a56 18 0 0 0 112 0v-24"/><path d="M276 133v24a56 18 0 0 0 112 0v-24"/><path d="M276 109v24a56 18 0 0 0 112 0v-24"/><path d="M276 85v24a56 18 0 0 0 112 0v-24"/><path d="M276 61v24a56 18 0 0 0 112 0v-24"/><path d="M276 37v24a56 18 0 0 0 112 0v-24"/><ellipse cx="332" cy="37" rx="56" ry="18"/></svg>
+      <h3>Personal Finance OS</h3>
+      <p>A spreadsheet system I made to follow my net worth, investments and spending in one place.</p>
+    </article>
+
   </div>
 </section>
 
-<section class="resume" id="resume" aria-labelledby="res-h">
-  <div class="wrap">
-    <h2 id="res-h" tabindex="-1">Résumé</h2>
+<section class="resume wrap" id="resume" aria-labelledby="res-h">
+    <h2 id="res-h">Résumé</h2>
     <div class="jobs">
-      <details open>
+      <details>
         <summary><span class="when">Jan 2025 to present</span><span class="what"><strong>IT Specialist 2, AI and Conversational Technology</strong><span>NYS ITS, Office of Digital Transformation, New York City</span></span></summary>
         <ul>
           <li>Designed and deployed AI chatbots and phone bots for state agencies using Dialogflow CX, BigQuery, SQL and JSON</li>
@@ -244,16 +181,12 @@
         <p>Summa Cum Laude with a 3.84 GPA. Dean’s List every semester, Presidential Honors Society and the UAlbany Great Danes Cyber Defense Team.</p>
       </div>
     </div>
-  </div>
 </section>
 
 <section class="about" id="about" aria-labelledby="about-h">
-  <div class="wrap lead">
-    <h2 id="about-h" tabindex="-1">Staten Island, usually in motion</h2>
-    <div>
-      <p>I work out of One New York Plaza, moving between technical work and strategy, often in the same day. Before that I spent three years living in Albany for school and work.</p>
-      <p>Outside work I’m at the gym, training for a half marathon, or playing basketball, golf, tennis or pickleball. I ski, follow the markets, read about real estate and travel when I can.</p>
-    </div>
+  <div class="wrap">
+    <h2 id="about-h">Staten Island, usually in motion</h2>
+    <p>I’m training for a half marathon, and you’ll also find me on a basketball court, a golf course or a ski slope. I travel whenever I can.</p>
   </div>
   <ul class="photos" tabindex="0" aria-label="Travel and pet photos, scrollable">
     <li><img src="assets/img/oeschinen-overlook.jpg" width="450" height="600" loading="lazy" alt="Joseph looking over turquoise Oeschinen Lake and snowy peaks"><p>Oeschinen Lake, Switzerland</p></li>
@@ -272,21 +205,19 @@
 
 <section class="contact" id="contact" aria-labelledby="con-h">
   <div class="wrap">
-    <h2 id="con-h" tabindex="-1">You’ve reached a person.</h2>
-    <p>I’m open to professional opportunities, collaborations or a good conversation.</p>
+    <h2 id="con-h">Let’s talk.</h2>
     <p class="email"><a href="mailto:josephdevito0326@gmail.com">josephdevito0326<wbr>@gmail.com</a></p>
     <div class="actions">
-      <button type="button" id="copy">Copy email address</button>
+      <button class="btn" type="button" id="copy">Copy email address</button>
       <a href="https://www.linkedin.com/in/joseph-devito" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.tiktok.com/@ayomamaock" target="_blank" rel="noopener">TikTok</a>
-      <a href="#menu">Back to the main menu</a>
     </div>
     <p class="sr" id="copied" role="status"></p>
   </div>
 </section>
 
 </main>
-<footer><div class="wrap">© 2026 Joseph DeVito. Built with intention from Staten Island.</div></footer>
+<footer><div class="wrap"><p>© 2026 Joseph DeVito</p><button type="button" id="theme">Switch to dark theme</button></div></footer>
 <script src="script.js"></script>
 </body>
 </html>
