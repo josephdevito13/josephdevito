@@ -50,7 +50,7 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;min-height:min(100svh,960px);padding-top:104px}
 .intro{align-self:center;padding-bottom:48px}
 h1{font-size:clamp(4.25rem,10.5vw,10rem);letter-spacing:-.045em;line-height:1.04;margin-left:-.03em}
-.intro p{margin:24px 0 36px;font-size:clamp(1.1875rem,1.6vw,1.5rem)}
+.intro p{max-width:25em;line-height:1.4;margin:24px 0 36px;font-size:clamp(1.1875rem,1.6vw,1.5rem)}
 .hero img{width:100%;max-width:520px;justify-self:end}
 
 /* Work */
