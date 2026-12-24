@@ -52,22 +52,37 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 h1{font-size:clamp(4.25rem,10.5vw,10rem);letter-spacing:-.045em;line-height:1.04;margin-left:-.03em}
 .intro p{max-width:25em;line-height:1.4;margin:24px 0 36px;font-size:clamp(1.1875rem,1.6vw,1.5rem)}
 .line{display:block}
-.portrait{position:relative;z-index:1;justify-self:end;width:100%;max-width:520px;pointer-events:none}
+.stage{position:relative;justify-self:end;width:100%;max-width:520px;margin-top:24px}
+.portrait{pointer-events:none}
 .portrait img{display:block}
-.portrait .main{position:relative;width:100%;height:auto}
-.flick{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
-.photo{border-radius:36px 36px 0 0}
+.portrait .main{width:100%;height:auto}
 .portrait .off{visibility:hidden}
-.flip{position:absolute;inset:0;z-index:2;padding:0;border:0;border-radius:24px;background:none;color:#12151c;font:inherit;cursor:pointer;pointer-events:auto;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.me,.card{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+.card{border-radius:36px 36px 0 0}
+.me-canyon{height:92%}
+.me-skogafoss{height:122%;bottom:-24%;left:auto;right:calc(var(--edge,0px)*-1 - 24px);transform:none}
+.me-glacier{height:124%;bottom:-31%;left:46%}
+.me-kirkjufell{height:122%;bottom:-20%}
+.flip{position:absolute;inset:0;z-index:3;padding:0;border:0;border-radius:24px;background:none;color:#12151c;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .tag{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:99px;background:#fff;font-size:1rem;font-weight:600;line-height:1.3;white-space:nowrap;transition:transform 160ms var(--out)}
 .flip:active .tag{transform:translateX(-50%) scale(.97)}
 .dots{display:flex;gap:5px}
 .dots i{width:7px;height:7px;border-radius:50%;background:#12151c;opacity:.25}
 .dots .is{opacity:1}
-.hero{transition:background-color 500ms var(--out)}
-.hero[data-shot="1"]{background:#0f5c3f}
-.hero[data-shot="2"]{background:#6a2fc4}
-.hero[data-shot="3"]{background:#0b5f7a}
+
+/* Iceland scenes behind the portrait, built in scenes.js */
+.hero{position:relative;isolation:isolate;touch-action:pan-y}
+.intro{position:relative;z-index:2}
+.scene{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0c2226;opacity:0;visibility:hidden;transition:opacity 500ms var(--out),visibility 0s 500ms}
+.scene.is{opacity:1;visibility:visible;transition:opacity 500ms var(--out)}
+.scene img{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(8 24 28/.82),rgb(8 24 28/.76) 42%,rgb(8 24 28/.36) 58%,transparent 76%),linear-gradient(rgb(8 24 28/.78),rgb(8 24 28/.5) 8%,transparent 26%)}
+.fx{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.rainbow{position:absolute;left:18%;bottom:26%;width:78%;aspect-ratio:2/1;opacity:.6;filter:blur(3px);mix-blend-mode:screen;background:radial-gradient(circle at 50% 100%,transparent 45%,#6a3df0 46%,#2f7bff 47%,#25c46a 48%,#ffe14a 49%,#ff9a3d 50%,#ff4a4a 51%,transparent 52.5%);background-size:100% 100%;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 75%,transparent 96%);mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 75%,transparent 96%)}
+.night{opacity:var(--night,1)}
+.scene-kirkjufell::after{opacity:calc(1 - var(--night,1)*.45)}
+.iceberg{position:absolute;z-index:1;right:-90px;bottom:-1.5%;width:calc(min(1000px,72vw) + var(--edge,0px));max-width:none;pointer-events:none;opacity:0;visibility:hidden}
+.hero[data-shot="3"] .iceberg{opacity:1;visibility:visible;transition:opacity 500ms var(--out)}
 
 /* Work */
 .work{padding-block:var(--gap)}
@@ -173,7 +188,10 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;padding-top:104px}
   .intro{padding-bottom:12px}
   .intro p{margin:18px 0 26px}
-  .portrait{justify-self:center;width:min(88%,420px)}
+  .stage{justify-self:center;width:min(88%,420px);margin-top:0}
+  .scene::after{background:linear-gradient(rgb(8 24 28/.76),rgb(8 24 28/.62) 48%,transparent 74%)}
+  .rainbow{left:-20%;width:140%;bottom:22%}
+  .iceberg{width:700px;right:-160px}
   .panels{gap:14px}
   .panel{grid-column:1/-1!important;border-radius:24px}
   .degrees,.food,.bots,.security,.sgo{grid-template-columns:minmax(0,1fr)}
@@ -198,12 +216,18 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   .line+.line>span{animation-delay:90ms}
   .intro p,.intro .btn{animation:rise 700ms var(--out) 260ms both}
   .intro .btn{animation-delay:340ms}
-  .portrait{clip-path:inset(-20% -100% 0)}
+  .portrait{clip-path:inset(-60% -100% 0)}
   .tag{animation:pop 420ms var(--out)}
   .portrait .main{animation:land 760ms cubic-bezier(.3,1.35,.5,1) 3s both}
   .portrait.landed .main{animation:landed 760ms cubic-bezier(.3,1.35,.5,1) both}
   .quick{animation:flick 380ms var(--out)}
-  h1,.portrait{transition:translate 500ms var(--out)}
+  h1,.portrait,.scene img,.rainbow,.iceberg{transition:translate 500ms var(--out)}
+  .hero[data-shot="3"] .iceberg{transition:translate 500ms var(--out),opacity 500ms var(--out)}
+  .scene img{translate:calc(var(--mx,0)*-1.4%) calc(var(--my,0)*-1%)}
+  .scene .aurora{translate:calc(var(--mx,0)*2.6%) 0;animation:sway 5s ease-in-out both}
+  .scene .night,.scene .aurora{transition:translate 500ms var(--out),opacity 900ms var(--out)}
+  .rainbow{translate:calc(var(--mx,0)*14%) calc(var(--my,0)*6%)}
+  .iceberg{translate:calc(var(--mx,0)*34px) calc(var(--my,0)*8px)}
   h1{translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-8px)}
   .portrait{translate:calc(var(--mx,0)*18px)}
   .item,.stack{transition:opacity 420ms var(--out),transform 620ms var(--out)}
@@ -221,6 +245,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   [data-anim]:not(.in) .runner{stroke-dashoffset:38.6}
 }
 @keyframes up{from{transform:translateY(118%)}}
+@keyframes sway{from{transform:scale(1.12) translateX(-4%)}to{transform:scale(1.05)}}
 @keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(12px) scale(.95)}}
 @keyframes land{from{opacity:0;transform:translateY(22%) scale(.94)}}
 @keyframes landed{from{opacity:0;transform:translateY(22%) scale(.94)}35%{opacity:1}}
