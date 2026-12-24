@@ -12,35 +12,110 @@
   });
   label();
 
-  // Opening: flick through three cutouts, then land the portrait. Slow connections skip straight to the portrait.
-  var portrait = $('portrait');
-  if (root.classList.contains('motion')) {
-    var land = function () { portrait.classList.add('landed'); };
-    var shots = ['cut-golf', 'cut-hike', 'cut-iceland'].map(function (name) {
-      var img = new Image();
-      img.src = 'assets/img/' + name + '.webp';
-      img.alt = ''; img.className = 'flick';
-      return img;
-    });
+  // Portrait: four cutouts. The opening flicks through them, then a click, tap or swipe turns to the next one.
+  var motion = root.classList.contains('motion'), hero = $('top'), portrait = $('portrait');
+  var shots = [
+    { img: portrait.querySelector('.main'), place: 'Atlantic Council' },
+    { file: 'cut-golf', place: 'Farrell alumni golf outing' },
+    { file: 'cut-hike', place: 'Colorado' },
+    { file: 'cut-iceland', place: 'Iceland' }
+  ];
+  shots.forEach(function (s) {
+    if (s.img) return;
+    s.img = new Image();
+    s.img.src = 'assets/img/' + s.file + '.webp';
+    s.img.alt = ''; s.img.className = 'flick off';
+    portrait.append(s.img);
+  });
+  var now = 0, flip = document.createElement('button'), says = document.createElement('p');
+  flip.type = 'button'; flip.className = 'flip';
+  flip.innerHTML = '<span class="tag"><span class="sr">Next picture. </span><span class="place">Tap my picture</span><span class="dots" aria-hidden="true"><i class="is"></i><i></i><i></i><i></i></span></span>';
+  says.className = 'sr'; says.setAttribute('role', 'status');
+
+  function turn(step, from) {
+    var old = shots[now].img;
+    now = (now + step + shots.length) % shots.length;
+    var img = shots[now].img;
+    shots.forEach(function (s) { if (s.img !== old && s.img !== img) s.img.classList.add('off'); });
+    img.classList.remove('off');
+    if (motion) {
+      var ease = 'cubic-bezier(.23,1,.32,1)';
+      old.animate([{ translate: from + 'px', opacity: 1 }, { translate: -step * 160 + 'px', rotate: -step * 5 + 'deg', opacity: 0 }], { duration: 220, easing: ease })
+        .onfinish = function () { if (shots[now].img !== old) old.classList.add('off'); };
+      img.animate([{ translate: step * 180 + 'px', rotate: step * 6 + 'deg', opacity: 0 }, { translate: '0px', rotate: '0deg', opacity: 1 }], { duration: 480, easing: ease });
+    } else old.classList.add('off');
+    hero.dataset.shot = now;
+    flip.querySelector('.place').textContent = says.textContent = shots[now].place;
+    flip.querySelectorAll('i').forEach(function (d, i) { d.className = i === now ? 'is' : ''; });
+  }
+
+  var startX = null, dx = 0, swiped = false;
+  flip.addEventListener('pointerdown', function (e) { startX = e.clientX; dx = 0; swiped = false; });
+  flip.addEventListener('pointermove', function (e) {
+    if (startX === null) return;
+    dx = e.clientX - startX;
+    if (Math.abs(dx) > 8) { flip.setPointerCapture(e.pointerId); shots[now].img.style.translate = dx * .6 + 'px'; }
+  });
+  function release(e) {
+    if (startX === null) return;
+    startX = null;
+    var img = shots[now].img;
+    img.style.translate = '';
+    if (Math.abs(dx) <= 8) return;
+    swiped = true;
+    if (e.type === 'pointerup' && Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1, dx * .6);
+    else if (motion) img.animate([{ translate: dx * .6 + 'px' }, { translate: '0px' }], { duration: 240, easing: 'ease-out' });
+  }
+  flip.addEventListener('pointerup', release);
+  flip.addEventListener('pointercancel', release);
+  flip.addEventListener('click', function (e) {
+    if (swiped && e.detail) { swiped = false; return; }
+    turn(1, 0);
+  });
+  function open() { portrait.append(flip, says); }
+
+  if (motion) {
+    var land = function () { portrait.classList.add('landed'); setTimeout(open, 700); };
     var late = new Promise(function (ok, no) { setTimeout(no, 1400); });
-    var ready = Promise.all(shots.concat(portrait.querySelector('.main')).map(function (img) { return img.decode(); }));
+    var ready = Promise.all(shots.map(function (s) { return s.img.decode(); }));
+    // Slow connections skip straight to the portrait
     Promise.race([ready, late]).then(function () {
-      shots.forEach(function (img, i) {
-        portrait.append(img);
-        setTimeout(function () { img.classList.add('on'); }, 250 + i * 380);
-        setTimeout(function () { img.remove(); }, 250 + (i + 1) * 380);
+      shots.slice(1).forEach(function (s, i) {
+        setTimeout(function () { s.img.classList.remove('off'); s.img.classList.add('quick'); }, 250 + i * 380);
+        setTimeout(function () { s.img.classList.add('off'); s.img.classList.remove('quick'); }, 250 + (i + 1) * 380);
       });
-      setTimeout(land, 250 + shots.length * 380);
+      setTimeout(land, 250 + 3 * 380);
     }, land);
 
     // The name and portrait shift slightly against each other as the mouse moves
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      $('top').addEventListener('pointermove', function (e) {
+      hero.addEventListener('pointermove', function (e) {
         root.style.setProperty('--mx', (e.clientX / innerWidth * 2 - 1).toFixed(3));
         root.style.setProperty('--my', (e.clientY / innerHeight * 2 - 1).toFixed(3));
       });
     }
-  }
+
+    // Big numbers count up the first time they are seen
+    var count = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        count.unobserve(e.target);
+        var el = e.target, m = el.dataset.full.match(/^(\D*)([\d.]+)(.*)$/), places = (m[2].split('.')[1] || '').length, t0;
+        requestAnimationFrame(function tick(t) {
+          t0 = t0 || t;
+          var p = Math.min((t - t0) / 1100, 1);
+          el.textContent = p < 1 ? m[1] + (m[2] * (1 - Math.pow(1 - p, 4))).toFixed(places) + m[3] : el.dataset.full;
+          if (p < 1) requestAnimationFrame(tick);
+        });
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.figure').forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.dataset.full = el.textContent;
+      el.textContent = el.textContent.replace(/[\d.]+/, '0');
+      count.observe(el);
+    });
+  } else open();
 
   // Play each drawing once, when most of it is on screen
   if (root.classList.contains('motion')) {

@@ -55,7 +55,18 @@ h1{font-size:clamp(4.25rem,10.5vw,10rem);letter-spacing:-.045em;line-height:1.04
 .portrait{position:relative;z-index:1;justify-self:end;width:100%;max-width:520px;pointer-events:none}
 .portrait img{display:block}
 .portrait .main{position:relative;width:100%;height:auto}
-.flick{position:absolute;bottom:0;left:50%;height:108%;width:auto;max-width:none;opacity:0;transform:translateX(-50%)}
+.flick{position:absolute;bottom:0;left:50%;height:108%;width:auto;max-width:none;transform:translateX(-50%)}
+.portrait .off{visibility:hidden}
+.flip{position:absolute;inset:0;z-index:2;padding:0;border:0;border-radius:24px;background:none;color:#12151c;font:inherit;cursor:pointer;pointer-events:auto;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.tag{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:99px;background:#fff;font-size:1rem;font-weight:600;line-height:1.3;white-space:nowrap;transition:transform 160ms var(--out)}
+.flip:active .tag{transform:translateX(-50%) scale(.97)}
+.dots{display:flex;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#12151c;opacity:.25}
+.dots .is{opacity:1}
+.hero{transition:background-color 500ms var(--out)}
+.hero[data-shot="1"]{background:#0f5c3f}
+.hero[data-shot="2"]{background:#6a2fc4}
+.hero[data-shot="3"]{background:#0b5f7a}
 
 /* Work */
 .work{padding-block:var(--gap)}
@@ -187,10 +198,11 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   .line+.line>span{animation-delay:90ms}
   .intro p,.intro .btn{animation:rise 700ms var(--out) 260ms both}
   .intro .btn{animation-delay:340ms}
-  .portrait{clip-path:inset(-20% -20% 0)}
+  .portrait{clip-path:inset(-20% -100% 0)}
+  .tag{animation:pop 420ms var(--out)}
   .portrait .main{animation:land 760ms cubic-bezier(.3,1.35,.5,1) 3s both}
   .portrait.landed .main{animation:landed 760ms cubic-bezier(.3,1.35,.5,1) both}
-  .flick.on{opacity:1;animation:flick 380ms var(--out)}
+  .quick{animation:flick 380ms var(--out)}
   h1,.portrait{transition:translate 500ms var(--out)}
   h1{translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-8px)}
   .portrait{translate:calc(var(--mx,0)*18px)}
@@ -209,6 +221,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   [data-anim]:not(.in) .runner{stroke-dashoffset:38.6}
 }
 @keyframes up{from{transform:translateY(118%)}}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(12px) scale(.95)}}
 @keyframes land{from{opacity:0;transform:translateY(22%) scale(.94)}}
 @keyframes landed{from{opacity:0;transform:translateY(22%) scale(.94)}35%{opacity:1}}
 @keyframes flick{from{transform:translateX(-50%) translateY(5%) scale(.95) rotate(-2deg)}}
