@@ -61,8 +61,8 @@ h1{font-size:clamp(4.25rem,10.5vw,10rem);letter-spacing:-.045em;line-height:1.04
 .card{border-radius:36px 36px 0 0}
 .me-canyon{height:80%;left:62%}
 .me-skogafoss{height:84%;bottom:-7%;left:auto;right:calc(var(--edge,0px)*-1 - 24px);transform:none}
-.me-glacier{height:106%;bottom:-1%;left:46%;transform-origin:50% 92%}
-.me-kirkjufell{height:112%;bottom:-13%;left:auto;right:calc(var(--edge,0px)*-1 - 24px);transform:none}
+.me-glacier{height:104%;bottom:-13%;left:auto;right:calc(var(--edge,0px)*-1 - 7px);transform:none}
+.me-kirkjufell{height:112%;bottom:-14%}
 .flip{position:absolute;inset:0;z-index:3;padding:0;border:0;border-radius:24px;background:none;color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .tag{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:99px;background:rgb(var(--glass,24 58 190)/.72);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 0 0 1px rgb(255 255 255/.28);font-size:1rem;font-weight:600;line-height:1.3;white-space:nowrap;transition:transform 160ms var(--out),background-color 300ms var(--out)}
 /* The tag takes its tint from the scene behind it */
@@ -230,10 +230,9 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   .scene .aurora{translate:calc(var(--mx,0)*2.6%) 0;animation:sway 5s ease-in-out both}
   .scene .night,.scene .aurora{transition:translate 500ms var(--out),opacity 900ms var(--out)}
   .rainbow{translate:calc(var(--mx,0)*14%) calc(var(--my,0)*6%)}
-  /* The ice floats, then settles */
-  .hero[data-shot="3"] .me-glacier{animation:float 4.5s ease-in-out both}
   h1{translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-8px)}
   .portrait{translate:calc(var(--mx,0)*18px)}
+  .hero[data-shot="3"] .portrait{translate:none}
   .item,.stack{transition:opacity 420ms var(--out),transform 620ms var(--out)}
   .item:nth-of-type(2),.stack:nth-of-type(2){transition-delay:80ms}
   .item:nth-of-type(3),.stack:nth-of-type(3){transition-delay:160ms}
@@ -249,8 +248,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   [data-anim]:not(.in) .runner{stroke-dashoffset:38.6}
 }
 @keyframes up{from{transform:translateY(118%)}}
-@keyframes float{0%,100%{rotate:0deg}30%{rotate:.7deg}65%{rotate:-.5deg}}
-  @keyframes sway{from{transform:scale(1.12) translateX(-4%)}to{transform:scale(1.05)}}
+@keyframes sway{from{transform:scale(1.12) translateX(-4%)}to{transform:scale(1.05)}}
 @keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(12px) scale(.95)}}
 @keyframes land{from{opacity:0;transform:translateY(22%) scale(.94)}}
 @keyframes landed{from{opacity:0;transform:translateY(22%) scale(.94)}35%{opacity:1}}
