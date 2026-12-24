@@ -12,19 +12,19 @@
   });
   label();
 
-  // Portrait: four cutouts. The opening flicks through them, then a click, tap or swipe turns to the next one.
+  // Portrait: four pictures. The opening flicks through them, then a click, tap or swipe turns to the next one.
   var motion = root.classList.contains('motion'), hero = $('top'), portrait = $('portrait');
   var shots = [
     { img: portrait.querySelector('.main'), place: 'Atlantic Council' },
-    { file: 'cut-golf', place: 'Farrell alumni golf outing' },
-    { file: 'cut-hike', place: 'Colorado' },
-    { file: 'cut-iceland', place: 'Iceland' }
+    { file: 'shot-travelers', place: 'Cromwell, Connecticut' },
+    { file: 'shot-canyon', place: 'Múlagljúfur, Iceland', photo: true },
+    { file: 'shot-lights', place: 'Northern lights, Iceland', photo: true }
   ];
   shots.forEach(function (s) {
     if (s.img) return;
     s.img = new Image();
     s.img.src = 'assets/img/' + s.file + '.webp';
-    s.img.alt = ''; s.img.className = 'flick off';
+    s.img.alt = ''; s.img.className = s.photo ? 'flick photo off' : 'flick off';
     portrait.append(s.img);
   });
   var now = 0, flip = document.createElement('button'), says = document.createElement('p');
