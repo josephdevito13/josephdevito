@@ -52,11 +52,10 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 h1{font-size:clamp(4.25rem,10.5vw,10rem);letter-spacing:-.045em;line-height:1.04;margin-left:-.03em}
 .intro p{max-width:25em;line-height:1.4;margin:24px 0 36px;font-size:clamp(1.1875rem,1.6vw,1.5rem)}
 .line{display:block}
-.portrait{position:relative;z-index:1;justify-self:end;width:100%;max-width:460px;pointer-events:none}
-.portrait::before{content:"";position:absolute;inset:27% 0 0 1.33%;border-radius:36px 36px 0 0;background:var(--sun)}
+.portrait{position:relative;z-index:1;justify-self:end;width:100%;max-width:520px;pointer-events:none}
 .portrait img{display:block}
-.portrait .main{position:relative;width:100%;height:auto;margin-bottom:-2px}
-.flick{position:absolute;bottom:0;left:50%;height:92%;width:auto;max-width:none;opacity:0;transform:translateX(-50%)}
+.portrait .main{position:relative;width:100%;height:auto}
+.flick{position:absolute;bottom:0;left:50%;height:108%;width:auto;max-width:none;opacity:0;transform:translateX(-50%)}
 
 /* Work */
 .work{padding-block:var(--gap)}
@@ -162,7 +161,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;padding-top:104px}
   .intro{padding-bottom:12px}
   .intro p{margin:18px 0 26px}
-  .portrait{justify-self:center;width:min(80%,340px)}
+  .portrait{justify-self:center;width:min(88%,420px)}
   .panels{gap:14px}
   .panel{grid-column:1/-1!important;border-radius:24px}
   .degrees,.food,.bots,.security,.sgo{grid-template-columns:minmax(0,1fr)}
@@ -188,7 +187,6 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   .intro p,.intro .btn{animation:rise 700ms var(--out) 260ms both}
   .intro .btn{animation-delay:340ms}
   .portrait{clip-path:inset(-20% -20% 0)}
-  .portrait::before{transform-origin:50% 100%;animation:door 700ms var(--out) 120ms both}
   .portrait .main{animation:land 760ms cubic-bezier(.3,1.35,.5,1) 3s both}
   .portrait.landed .main{animation:landed 760ms cubic-bezier(.3,1.35,.5,1) both}
   .flick.on{opacity:1;animation:flick 380ms var(--out)}
@@ -210,7 +208,6 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   [data-anim]:not(.in) .runner{stroke-dashoffset:38.6}
 }
 @keyframes up{from{transform:translateY(118%)}}
-@keyframes door{from{transform:translateY(100%)}}
 @keyframes land{from{opacity:0;transform:translateY(22%) scale(.94)}}
 @keyframes landed{from{opacity:0;transform:translateY(22%) scale(.94)}35%{opacity:1}}
 @keyframes flick{from{transform:translateX(-50%) translateY(5%) scale(.95) rotate(-2deg)}}
