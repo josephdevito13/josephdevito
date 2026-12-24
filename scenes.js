@@ -15,7 +15,7 @@
   }
 
   var shots = [
-    { place: 'Cyber 9/12, Atlantic Council' },
+    { place: 'Click me' },
     { id: 'canyon', place: 'Múlagljúfur, Iceland' },
     { id: 'skogafoss', place: 'Skógafoss, Iceland' },
     { id: 'glacier', place: 'Jökulsárlón, Iceland' },
@@ -32,7 +32,6 @@
   shots[4].aurora = el('img', 'aurora night', shots[4].scene);
   shots[4].night = el('img', 'night', shots[4].scene);
   hero.prepend.apply(hero, shots.slice(1).map(function (s) { return s.scene; }));
-  var berg = el('img', 'iceberg', hero);
 
   // Scene photos wait until the page itself has loaded
   var loaded = false;
@@ -46,7 +45,6 @@
     });
     shots[4].aurora.src = img + 'aurora.webp';
     shots[4].night.src = img + 'bg-kirkjufell' + m + '-night.webp';
-    berg.src = img + 'iceberg.webp';
   }
 
   function edge() { hero.style.setProperty('--edge', hero.clientWidth - stage.offsetLeft - stage.offsetWidth + 'px'); }
@@ -56,7 +54,7 @@
   // Control
   var now = 0, flip = el('button', 'flip'), says = el('p', 'sr');
   flip.type = 'button';
-  flip.innerHTML = '<span class="tag"><span class="sr">Next picture. </span><span class="place">Tap or swipe</span><span class="dots" aria-hidden="true">' +
+  flip.innerHTML = '<span class="tag"><span class="sr">Next picture. </span><span class="place">Click me</span><span class="dots" aria-hidden="true">' +
     shots.map(function (s, i) { return '<i' + (i ? '' : ' class="is"') + '></i>'; }).join('') + '</span></span>';
   says.setAttribute('role', 'status');
 
@@ -146,9 +144,9 @@
     function seed() {
       mist = []; drops = []; rings = [];
       var i, left = small.matches ? 0 : W * .45;
-      if (kind === 'canyon') for (i = 0; i < 16; i++) mist.push({ x: small.matches ? rnd(-.1, 1.1) * W : rnd(.4, 1.1) * W, y: rnd(small.matches ? .82 : .7, 1.02) * H, r: rnd(.16, .3) * Math.max(W, 700), v: rnd(10, 34), a: rnd(.35, .75) });
+      if (kind === 'canyon') for (i = 0; i < 16; i++) mist.push({ x: small.matches ? rnd(-.1, 1.1) * W : rnd(.4, 1.1) * W, y: rnd(small.matches ? .82 : .7, 1.02) * H, r: rnd(.16, .3) * Math.max(W, 700), v: rnd(10, 34), a: rnd(.12, .3) });
       if (kind === 'skogafoss') {
-        for (i = 0; i < 12; i++) mist.push({ x: rnd(left, W * 1.05), y: rnd(.74, 1.02) * H, r: rnd(.14, .26) * Math.max(W, 700), v: rnd(-26, 14), a: rnd(.4, .8) });
+        for (i = 0; i < 12; i++) mist.push({ x: rnd(left, W * 1.05), y: rnd(.74, 1.02) * H, r: rnd(.14, .26) * Math.max(W, 700), v: rnd(-26, 14), a: rnd(.3, .6) });
         for (i = 0; i < 130; i++) drops.push({ x: rnd(left, W), y: rnd(0, H), v: rnd(240, 620), l: rnd(5, 16), a: rnd(.2, .65) });
       }
       if (kind === 'glacier') for (i = 0; i < 3; i++) rings.push({ x: rnd(.04, .3) * W, y: rnd(.8, .92) * H, t: -i * .5 });
@@ -194,7 +192,7 @@
     return {
       start: function (id) {
         kind = id;
-        if (!cv.isConnected) hero.insertBefore(cv, berg);
+        if (!cv.isConnected) hero.append(cv);
         size(); seed(); wake();
       },
       move: function (x, y, vx) {
