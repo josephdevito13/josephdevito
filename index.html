@@ -14,7 +14,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232454ff'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='9' r='2.6'/%3E%3Ccircle cx='16' cy='9' r='2.6'/%3E%3Ccircle cx='23' cy='9' r='2.6'/%3E%3Ccircle cx='9' cy='16' r='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6'/%3E%3Ccircle cx='23' cy='16' r='2.6'/%3E%3Ccircle cx='16' cy='23' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('motion')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -56,7 +57,7 @@
           <p><a href="https://www.ny.gov/federal-scholarship-tax-credit" target="_blank" rel="noopener">See the program on ny.gov</a></p>
         </details>
       </div>
-      <svg viewBox="0 0 420 300" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="12" width="380" height="276" rx="20"/><path d="M52 52h120"/><rect x="52" y="72" width="316" height="40" rx="10"/><rect x="52" y="138" width="26" height="26" rx="7" fill="currentColor"/><path class="tick" d="m59 151 5 5 9-10"/><path d="M96 151h180"/><rect x="52" y="180" width="26" height="26" rx="7" fill="currentColor"/><path class="tick" d="m59 193 5 5 9-10"/><path d="M96 193h220"/><rect x="258" y="228" width="110" height="38" rx="19" fill="currentColor"/></svg>
+      <svg data-anim viewBox="0 0 420 300" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="12" width="380" height="276" rx="20"/><path d="M52 52h120"/><rect x="52" y="72" width="316" height="40" rx="10"/><rect x="52" y="138" width="26" height="26" rx="7" fill="currentColor"/><path class="tick" pathLength="1" d="m59 151 5 5 9-10"/><path d="M96 151h180"/><rect x="52" y="180" width="26" height="26" rx="7" fill="currentColor"/><path class="tick" pathLength="1" d="m59 193 5 5 9-10"/><path d="M96 193h220"/><rect x="258" y="228" width="110" height="38" rx="19" fill="currentColor"/></svg>
     </article>
 
     <article class="panel bots">
@@ -97,7 +98,7 @@
     </article>
 
     <article class="panel analytics">
-      <svg viewBox="0 0 420 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8v204h404"/><path d="M36 172 108 126l72 24 76-74 66 22 78-74" stroke-width="5"/><g fill="currentColor"><circle cx="36" cy="172" r="7"/><circle cx="108" cy="126" r="7"/><circle cx="180" cy="150" r="7"/><circle cx="256" cy="76" r="7"/><circle cx="322" cy="98" r="7"/><circle cx="400" cy="24" r="7"/></g></svg>
+      <svg data-anim viewBox="0 0 420 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8v204h404"/><path class="trend" pathLength="1" d="M36 172 108 126l72 24 76-74 66 22 78-74" stroke-width="5"/><g fill="currentColor"><circle cx="36" cy="172" r="7"/><circle cx="108" cy="126" r="7"/><circle cx="180" cy="150" r="7"/><circle cx="256" cy="76" r="7"/><circle cx="322" cy="98" r="7"/><circle cx="400" cy="24" r="7"/></g></svg>
       <h3>Google Analytics for state agencies</h3>
       <p>I’m leading the Google Analytics project across ITS and partner agencies.</p>
     </article>
@@ -116,25 +117,39 @@
     </article>
 
     <article class="panel food">
-      <p class="figure">700K+</p>
-      <h3>A food channel with my mom</h3>
-      <p>We grew <span translate="no">@AyoMamaOck</span> from Staten Island to 700K+ followers and 20.5M+ likes on TikTok.</p>
-      <details>
-        <summary>More about the channel</summary>
-        <p>We handled strategy, production and brand deals ourselves, with sponsors including Olipop, Arizona, Truff, Dan-O’s Seasoning and Banza Pasta.</p>
+      <div class="panel-text">
+        <p class="figure">700K+</p>
+        <h3>A food channel with my mom</h3>
+        <p>We grew <span translate="no">@AyoMamaOck</span> from Staten Island to 700K+ followers and 20.5M+ likes on TikTok.</p>
+        <details>
+          <summary>More about the channel</summary>
+          <p>We handled strategy, production, audience growth and brand deals ourselves.</p>
+        </details>
         <p><a href="https://www.tiktok.com/@ayomamaock" target="_blank" rel="noopener">Watch on TikTok</a></p>
-      </details>
+      </div>
+      <div class="sponsors">
+      <svg class="brands" data-anim viewBox="0 0 624 330" role="img" aria-label="Illustrations of Olipop, AriZona, Truff, Dan-O’s and Banza products" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" text-anchor="middle">
+        <path d="M0 318h624" stroke="#12151c" stroke-width="3"/>
+        <g class="item"><g><path d="M22 112h84l8 14v170q0 6-6 8l-4 6H24l-4-6q-6-2-6-8V126z" fill="#fff3dc"/><path d="M22 112h84l5 8H17z" fill="#c9d0d6"/><path d="M24 318h80l4-6H20z" fill="#c9d0d6"/><path d="M14 214q50-26 100 0v82H14z" fill="#ff7a4d"/><circle cx="44" cy="256" r="19" fill="#ffc83d"/><circle cx="84" cy="270" r="15" fill="#2f8f6b"/><circle cx="82" cy="236" r="9" fill="#fff3dc"/><text x="64" y="178" font-size="23" letter-spacing="-.5" fill="#1d5a46">OLIPOP</text></g></g>
+        <g class="item"><g><path d="M152 34h96l8 14v248q0 6-6 8l-4 6H154l-4-6q-6-2-6-8V48z" fill="#a9e3d6"/><path d="M152 34h96l5 8H147z" fill="#c9d0d6"/><path d="M154 318h92l4-6H150z" fill="#c9d0d6"/><path d="M254 90q-44 4-60 46t-48 54M206 122q-6-18-26-24M184 160q20 4 30 22" stroke="#6b4a3a" stroke-width="5" fill="none"/><g transform="translate(178 98) scale(1.5)" fill="#f58fb0"><circle cx="0.0" cy="-6.0" r="5"/><circle cx="5.7" cy="-1.8" r="5"/><circle cx="3.5" cy="4.9" r="5"/><circle cx="-3.5" cy="4.9" r="5"/><circle cx="-5.7" cy="-1.9" r="5"/><circle r="3" fill="#ffe27a"/></g><g transform="translate(214 128) scale(1.3)" fill="#f58fb0"><circle cx="0.0" cy="-6.0" r="5"/><circle cx="5.7" cy="-1.8" r="5"/><circle cx="3.5" cy="4.9" r="5"/><circle cx="-3.5" cy="4.9" r="5"/><circle cx="-5.7" cy="-1.9" r="5"/><circle r="3" fill="#ffe27a"/></g><g transform="translate(168 150) scale(1.2)" fill="#f58fb0"><circle cx="0.0" cy="-6.0" r="5"/><circle cx="5.7" cy="-1.8" r="5"/><circle cx="3.5" cy="4.9" r="5"/><circle cx="-3.5" cy="4.9" r="5"/><circle cx="-5.7" cy="-1.9" r="5"/><circle r="3" fill="#ffe27a"/></g><g transform="translate(218 182) scale(1.5)" fill="#f58fb0"><circle cx="0.0" cy="-6.0" r="5"/><circle cx="5.7" cy="-1.8" r="5"/><circle cx="3.5" cy="4.9" r="5"/><circle cx="-3.5" cy="4.9" r="5"/><circle cx="-5.7" cy="-1.9" r="5"/><circle r="3" fill="#ffe27a"/></g><g transform="translate(240 92) scale(1.2)" fill="#f58fb0"><circle cx="0.0" cy="-6.0" r="5"/><circle cx="5.7" cy="-1.8" r="5"/><circle cx="3.5" cy="4.9" r="5"/><circle cx="-3.5" cy="4.9" r="5"/><circle cx="-5.7" cy="-1.9" r="5"/><circle r="3" fill="#ffe27a"/></g><g transform="translate(158 192) scale(1.1)" fill="#f58fb0"><circle cx="0.0" cy="-6.0" r="5"/><circle cx="5.7" cy="-1.8" r="5"/><circle cx="3.5" cy="4.9" r="5"/><circle cx="-3.5" cy="4.9" r="5"/><circle cx="-5.7" cy="-1.9" r="5"/><circle r="3" fill="#ffe27a"/></g><rect x="144" y="214" width="112" height="42" fill="#fff"/><text x="200" y="242" font-size="25" letter-spacing="-.8" fill="#12806a">AriZona</text></g></g>
+        <g class="item"><g><path d="M296 116l14-22 26-8 24 10 12 22-8 24-20 10h-24l-20-12z" fill="#2b2b30"/><path d="m296 116 26 4 14-34M322 120l22 32M322 120l50-2M336 86l36 32M322 120l-22 20" stroke="#55555e" stroke-width="2" fill="none"/><path d="M316 148h36v20q24 10 24 34v104q0 12-12 12h-60q-12 0-12-12V202q0-24 24-34z" fill="#8f1d14"/><path d="M292 214h84v68h-84z" fill="#17171a"/><text x="334" y="256" font-size="22" letter-spacing="1" fill="#fff">TRUFF</text></g></g>
+        <g class="item"><g><path d="M418 128h64q6 0 6 6v34h-76v-34q0-6 6-6z" fill="#2c7a3f"/><path d="M424 138v22M437 138v22M450 138v22M463 138v22M476 138v22" stroke="#1f5c2e" stroke-width="3"/><path d="M412 168h76q8 8 8 18v120q0 12-12 12h-68q-12 0-12-12V186q0-10 8-18z" fill="#d8b36a"/><path d="M404 200h92v88h-92z" fill="#ffe14a"/><path d="M404 200h92v10h-92zM404 278h92v10h-92z" fill="#2c7a3f"/><text x="450" y="252" font-size="23" letter-spacing="-.6" fill="#1f5c2e">Dan-O’s</text></g></g>
+        <g class="item"><g><rect x="516" y="104" width="100" height="214" rx="4" fill="#ff7a1f"/><path d="M602 104h10q4 0 4 4v206q0 4-4 4h-10z" fill="#d95e0b"/><text x="559" y="156" font-size="24" letter-spacing="-.6" fill="#fff">BANZA</text><rect x="526" y="206" width="68" height="94" rx="34" fill="#fff4dc"/><g clip-path="url(#win)"><path d="M528 238q8-12 16 0t16 0" stroke="#f2c14b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M562 250q8-12 16 0t16 0" stroke="#f2c14b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M530 262q8-12 16 0t16 0" stroke="#f2c14b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M566 274q8-12 16 0t16 0" stroke="#f2c14b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M532 286q8-12 16 0t16 0" stroke="#f2c14b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M560 226q8-12 16 0t16 0" stroke="#f2c14b" stroke-width="7" fill="none" stroke-linecap="round"/></g></g></g>
+        <clipPath id="win"><rect x="526" y="206" width="68" height="94" rx="34"/></clipPath>
+      </svg>
+        <p>Sponsored by Olipop, AriZona, Truff, Dan-O’s and Banza</p>
+      </div>
     </article>
 
     <article class="panel training">
-      <svg preserveAspectRatio="xMinYMid" viewBox="0 0 520 250" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="10" width="500" height="230" rx="115"/><rect x="34" y="34" width="452" height="182" rx="91"/><rect x="58" y="58" width="404" height="134" rx="67"/><rect x="82" y="82" width="356" height="86" rx="43"/><path d="M260 168v72" stroke-width="6"/></svg>
+      <svg data-anim preserveAspectRatio="xMinYMid" viewBox="0 0 520 250" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="10" width="500" height="230" rx="115"/><rect x="34" y="34" width="452" height="182" rx="91"/><rect x="58" y="58" width="404" height="134" rx="67"/><rect x="82" y="82" width="356" height="86" rx="43"/><path d="M260 168v72" stroke-width="6"/><rect class="runner" pathLength="100" x="22" y="22" width="476" height="206" rx="103"/></svg>
       <h3>Training HQ</h3>
-      <p>A running dashboard I built for a 20-week half marathon plan.</p>
+      <p>A running dashboard I built to train for my half marathon. Next up is a full one.</p>
       <p><a href="https://github.com/josephdevito13/TrainingHQ" target="_blank" rel="noopener">See the code</a></p>
     </article>
 
     <article class="panel money">
-      <svg preserveAspectRatio="xMinYMid" viewBox="0 0 400 250" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 181v24a56 18 0 0 0 112 0v-24"/><path d="M4 157v24a56 18 0 0 0 112 0v-24"/><ellipse cx="60" cy="157" rx="56" ry="18"/><path d="M140 181v24a56 18 0 0 0 112 0v-24"/><path d="M140 157v24a56 18 0 0 0 112 0v-24"/><path d="M140 133v24a56 18 0 0 0 112 0v-24"/><path d="M140 109v24a56 18 0 0 0 112 0v-24"/><ellipse cx="196" cy="109" rx="56" ry="18"/><path d="M276 181v24a56 18 0 0 0 112 0v-24"/><path d="M276 157v24a56 18 0 0 0 112 0v-24"/><path d="M276 133v24a56 18 0 0 0 112 0v-24"/><path d="M276 109v24a56 18 0 0 0 112 0v-24"/><path d="M276 85v24a56 18 0 0 0 112 0v-24"/><path d="M276 61v24a56 18 0 0 0 112 0v-24"/><path d="M276 37v24a56 18 0 0 0 112 0v-24"/><ellipse cx="332" cy="37" rx="56" ry="18"/></svg>
+      <svg class="coins" data-anim preserveAspectRatio="xMinYMid" viewBox="0 0 400 250" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><g class="stack"><path d="M4 181v24a56 18 0 0 0 112 0v-24"/><path d="M4 157v24a56 18 0 0 0 112 0v-24"/><ellipse cx="60" cy="157" rx="56" ry="18"/></g><g class="stack"><path d="M140 181v24a56 18 0 0 0 112 0v-24"/><path d="M140 157v24a56 18 0 0 0 112 0v-24"/><path d="M140 133v24a56 18 0 0 0 112 0v-24"/><path d="M140 109v24a56 18 0 0 0 112 0v-24"/><ellipse cx="196" cy="109" rx="56" ry="18"/></g><g class="stack"><path d="M276 181v24a56 18 0 0 0 112 0v-24"/><path d="M276 157v24a56 18 0 0 0 112 0v-24"/><path d="M276 133v24a56 18 0 0 0 112 0v-24"/><path d="M276 109v24a56 18 0 0 0 112 0v-24"/><path d="M276 85v24a56 18 0 0 0 112 0v-24"/><path d="M276 61v24a56 18 0 0 0 112 0v-24"/><path d="M276 37v24a56 18 0 0 0 112 0v-24"/><ellipse cx="332" cy="37" rx="56" ry="18"/></g></svg>
       <h3>Personal Finance OS</h3>
       <p>A spreadsheet system I made to follow my net worth, investments and spending in one place.</p>
     </article>
@@ -192,22 +207,25 @@
       </details>
     </div>
     <div class="school">
-      <h3>Education</h3>
-      <div>
-        <p><strong>M.S., Digital Forensics and Cybersecurity</strong><br>Risk, Policy and Compliance. SUNY Albany, May 2025.</p>
-        <p>Completed through the 4+1 accelerated program while working full-time at NYS ITS.</p>
+      <h3>University at Albany</h3>
+      <div class="degrees">
+        <div>
+          <p><strong>M.S., Digital Forensics and Cybersecurity</strong></p>
+          <p>Risk, Policy and Compliance, May 2025. Finished through the 4+1 accelerated program while working full-time at NYS ITS.</p>
+        </div>
+        <div>
+          <p><strong>B.S., Informatics, Cybersecurity Concentration</strong></p>
+          <p>Summa Cum Laude, 3.84 GPA, May 2024. Dean’s List every semester, Presidential Honors Society and the Great Danes Cyber Defense Team.</p>
+        </div>
       </div>
-      <div>
-        <p><strong>B.S., Informatics, Cybersecurity Concentration</strong><br>SUNY Albany, May 2024.</p>
-        <p>Summa Cum Laude with a 3.84 GPA. Dean’s List every semester, Presidential Honors Society and the UAlbany Great Danes Cyber Defense Team.</p>
-      </div>
+      <svg class="campus" data-anim viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path class="draw" pathLength="1" d="M0 160h1200M0 176h1200"/><path class="draw" pathLength="1" d="M16 300v-84q0-34-36-40M24 300v-84q0-34 36-40M96 300v-84q0-34-36-40M104 300v-84q0-34 36-40M176 300v-84q0-34-36-40M184 300v-84q0-34 36-40M256 300v-84q0-34-36-40M264 300v-84q0-34 36-40M336 300v-84q0-34-36-40M344 300v-84q0-34 36-40M416 300v-84q0-34-36-40M424 300v-84q0-34 36-40M496 300v-84q0-34-36-40M504 300v-84q0-34 36-40M576 300v-84q0-34-36-40M584 300v-84q0-34 36-40M656 300v-84q0-34-36-40M664 300v-84q0-34 36-40M736 300v-84q0-34-36-40M744 300v-84q0-34 36-40M816 300v-84q0-34-36-40M824 300v-84q0-34 36-40M896 300v-84q0-34-36-40M904 300v-84q0-34 36-40M976 300v-84q0-34-36-40M984 300v-84q0-34 36-40M1056 300v-84q0-34-36-40M1064 300v-84q0-34 36-40M1136 300v-84q0-34-36-40M1144 300v-84q0-34 36-40M1216 300v-84q0-34-36-40M1224 300v-84q0-34 36-40"/><path class="tower" d="M984 300V48l8-10V8h36v30l8 10v252z"/><path class="draw" pathLength="1" d="M984 300V48l8-10V8h36v30l8 10v252M984 48h52M992 38h36M998 38V10M1010 38V10M1022 38V10M997 300V48M1010 300V48M1023 300V48"/></svg>
     </div>
 </section>
 
 <section class="about" id="about" aria-labelledby="about-h">
   <div class="wrap">
     <h2 id="about-h">Staten Island, usually in motion</h2>
-    <p>I’m training for a half marathon, and you’ll also find me on a basketball court, a golf course or a ski slope. I travel whenever I can.</p>
+    <p>I finished my half marathon, and now I’m training for a marathon. You’ll also find me on a basketball court, a golf course or a ski slope. I travel whenever I can.</p>
   </div>
   <ul class="photos" tabindex="0" aria-label="Travel and pet photos, scrollable">
     <li><img src="assets/img/oeschinen-overlook.jpg" width="450" height="600" loading="lazy" alt="Joseph looking over turquoise Oeschinen Lake and snowy peaks"><p>Oeschinen Lake, Switzerland</p></li>

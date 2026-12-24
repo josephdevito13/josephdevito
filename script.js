@@ -12,6 +12,16 @@
   });
   label();
 
+  // Play each drawing once, when most of it is on screen
+  if (root.classList.contains('motion')) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-anim]').forEach(function (el) { seen.observe(el); });
+  }
+
   // Bot demo
   var calls = {
     bring: ['What do I have to bring?', 'A photo ID and proof of address. Want the full list by text?', 'People ask this in endless ways, so AI writes the reply, using only approved pages.'],
