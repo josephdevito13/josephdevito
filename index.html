@@ -34,11 +34,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="intro">
-      <h1 translate="no">Joseph<br>DeVito</h1>
+      <h1 translate="no"><span class="line"><span>Joseph</span></span> <span class="line"><span>DeVito</span></span></h1>
       <p>UX design, AI chatbot engineering, cybersecurity and&nbsp;procurement in New&nbsp;York&nbsp;City</p>
       <a class="btn" href="#work">See my work</a>
     </div>
-    <img src="assets/img/joseph-cutout.webp" width="959" height="1233" fetchpriority="high" alt="Joseph DeVito, smiling in a dark suit, seated in a cream armchair">
+    <div class="portrait" id="portrait">
+      <img class="main" src="assets/img/joseph-portrait.webp" width="602" height="1018" fetchpriority="high" alt="Joseph DeVito, smiling in a white button-down shirt">
+    </div>
   </div>
 </section>
 
@@ -228,9 +230,16 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     <p>I finished my half marathon, and now I’m training for a marathon. You’ll also find me on a basketball court, a golf course or a ski slope. I travel whenever I can.</p>
   </div>
   <ul class="photos" tabindex="0" aria-label="Travel and pet photos, scrollable">
-    <li><img src="assets/img/oeschinen-overlook.jpg" width="450" height="600" loading="lazy" alt="Joseph looking over turquoise Oeschinen Lake and snowy peaks"><p>Oeschinen Lake, Switzerland</p></li>
+    <li><img src="assets/img/northern-lights.jpg" width="660" height="880" loading="lazy" alt="Joseph in a dark field under green northern lights"><p>Northern lights, Iceland</p></li>
+    <li><img src="assets/img/colorado-lake.jpg" width="660" height="880" loading="lazy" alt="Joseph with a backpack beside a mountain lake under a deep blue sky"><p>Colorado</p></li>
     <li class="wide"><img src="assets/img/interlaken.jpg" width="600" height="450" loading="lazy" alt="Joseph on a bridge over a fast turquoise river"><p>Interlaken, Switzerland</p></li>
+    <li><img src="assets/img/jokulsarlon.jpg" width="660" height="880" loading="lazy" alt="Joseph and a companion laughing in front of a glacier lagoon with blue ice"><p>Jökulsárlón glacier, Iceland</p></li>
+    <li><img src="assets/img/golf.jpg" width="660" height="880" loading="lazy" alt="Joseph mid-swing on a sunny golf course"><p>Farrell High School alumni golf outing</p></li>
+    <li><img src="assets/img/oeschinen-overlook.jpg" width="450" height="600" loading="lazy" alt="Joseph looking over turquoise Oeschinen Lake and snowy peaks"><p>Oeschinen Lake, Switzerland</p></li>
+    <li><img src="assets/img/mulagljufur.jpg" width="660" height="880" loading="lazy" alt="Joseph in a rain jacket on the edge of a green canyon with a waterfall"><p>Múlagljúfur canyon, Iceland</p></li>
     <li><img src="assets/img/bowser-west.jpg" width="450" height="600" loading="lazy" alt="Two dogs, one tan and one black, looking into the camera"><p>Bowser and West</p></li>
+    <li><img src="assets/img/kirkjufell.jpg" width="660" height="880" loading="lazy" alt="Joseph and a companion by a waterfall, with a pointed mountain behind them"><p>Kirkjufell, Iceland</p></li>
+    <li><img src="assets/img/colorado-peaks.jpg" width="660" height="880" loading="lazy" alt="Joseph with crossed arms below jagged rock spires and a lake"><p>Colorado</p></li>
     <li><img src="assets/img/oktoberfest.jpg" width="450" height="600" loading="lazy" alt="Four friends in lederhosen outside the Augustiner-Bräu tent"><p>Oktoberfest, Munich</p></li>
     <li><img src="assets/img/oeschinen-shore.jpg" width="450" height="600" loading="lazy" alt="Joseph on the shore of a mountain lake with two dogs"><p>Oeschinen Lake shore</p></li>
     <li><img src="assets/img/munich.jpg" width="450" height="600" loading="lazy" alt="Joseph by a fountain in front of Munich’s town hall"><p>Marienplatz, Munich</p></li>

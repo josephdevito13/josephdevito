@@ -51,7 +51,12 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .intro{align-self:center;padding-bottom:48px}
 h1{font-size:clamp(4.25rem,10.5vw,10rem);letter-spacing:-.045em;line-height:1.04;margin-left:-.03em}
 .intro p{max-width:25em;line-height:1.4;margin:24px 0 36px;font-size:clamp(1.1875rem,1.6vw,1.5rem)}
-.hero img{width:100%;max-width:520px;justify-self:end}
+.line{display:block}
+.portrait{position:relative;z-index:1;justify-self:end;width:100%;max-width:460px;pointer-events:none}
+.portrait::before{content:"";position:absolute;inset:27% 0 0 1.33%;border-radius:36px 36px 0 0;background:var(--sun)}
+.portrait img{display:block}
+.portrait .main{position:relative;width:100%;height:auto;margin-bottom:-2px}
+.flick{position:absolute;bottom:0;left:50%;height:92%;width:auto;max-width:none;opacity:0;transform:translateX(-50%)}
 
 /* Work */
 .work{padding-block:var(--gap)}
@@ -157,7 +162,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;padding-top:104px}
   .intro{padding-bottom:12px}
   .intro p{margin:18px 0 26px}
-  .hero img{justify-self:center;width:min(88%,420px)}
+  .portrait{justify-self:center;width:min(80%,340px)}
   .panels{gap:14px}
   .panel{grid-column:1/-1!important;border-radius:24px}
   .degrees,.food,.bots,.security,.sgo{grid-template-columns:minmax(0,1fr)}
@@ -176,10 +181,20 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
 /* Motion: each drawing plays once when it scrolls into view. Off with reduced motion or no script. */
 .runner{stroke-width:18;stroke-linecap:round;stroke-dasharray:.01 100;stroke-dashoffset:-61.4}
 .motion{
-  h1,.intro p,.intro .btn{animation:rise 700ms var(--out) both}
-  .intro p{animation-delay:90ms}
-  .intro .btn{animation-delay:160ms}
-  .hero img{animation:rise 900ms var(--out) 120ms both}
+  /* Opening: the name slides up, three cutouts flick past, then the portrait lands in front */
+  .line{overflow:clip;overflow-clip-margin:.02em;padding:.04em .06em .2em 0;margin-bottom:-.24em}
+  .line>span{display:block;animation:up 800ms var(--out) both}
+  .line+.line>span{animation-delay:90ms}
+  .intro p,.intro .btn{animation:rise 700ms var(--out) 260ms both}
+  .intro .btn{animation-delay:340ms}
+  .portrait{clip-path:inset(-20% -20% 0)}
+  .portrait::before{transform-origin:50% 100%;animation:door 700ms var(--out) 120ms both}
+  .portrait .main{animation:land 760ms cubic-bezier(.3,1.35,.5,1) 3s both}
+  .portrait.landed .main{animation:landed 760ms cubic-bezier(.3,1.35,.5,1) both}
+  .flick.on{opacity:1;animation:flick 380ms var(--out)}
+  h1,.portrait{transition:translate 500ms var(--out)}
+  h1{translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-8px)}
+  .portrait{translate:calc(var(--mx,0)*18px)}
   .item,.stack{transition:opacity 420ms var(--out),transform 620ms var(--out)}
   .item:nth-of-type(2),.stack:nth-of-type(2){transition-delay:80ms}
   .item:nth-of-type(3),.stack:nth-of-type(3){transition-delay:160ms}
@@ -194,6 +209,11 @@ footer button{border:0;background:none;padding:0;min-height:44px;text-decoration
   .runner{transition:stroke-dashoffset 3200ms cubic-bezier(.45,0,.3,1) 200ms}
   [data-anim]:not(.in) .runner{stroke-dashoffset:38.6}
 }
+@keyframes up{from{transform:translateY(118%)}}
+@keyframes door{from{transform:translateY(100%)}}
+@keyframes land{from{opacity:0;transform:translateY(22%) scale(.94)}}
+@keyframes landed{from{opacity:0;transform:translateY(22%) scale(.94)}35%{opacity:1}}
+@keyframes flick{from{transform:translateX(-50%) translateY(5%) scale(.95) rotate(-2deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .item>g{transform-box:fill-box;transform-origin:50% 100%;transition:transform 260ms var(--out)}

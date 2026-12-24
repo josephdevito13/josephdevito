@@ -12,6 +12,36 @@
   });
   label();
 
+  // Opening: flick through three cutouts, then land the portrait. Slow connections skip straight to the portrait.
+  var portrait = $('portrait');
+  if (root.classList.contains('motion')) {
+    var land = function () { portrait.classList.add('landed'); };
+    var shots = ['cut-golf', 'cut-hike', 'cut-iceland'].map(function (name) {
+      var img = new Image();
+      img.src = 'assets/img/' + name + '.webp';
+      img.alt = ''; img.className = 'flick';
+      return img;
+    });
+    var late = new Promise(function (ok, no) { setTimeout(no, 1400); });
+    var ready = Promise.all(shots.concat(portrait.querySelector('.main')).map(function (img) { return img.decode(); }));
+    Promise.race([ready, late]).then(function () {
+      shots.forEach(function (img, i) {
+        portrait.append(img);
+        setTimeout(function () { img.classList.add('on'); }, 250 + i * 380);
+        setTimeout(function () { img.remove(); }, 250 + (i + 1) * 380);
+      });
+      setTimeout(land, 250 + shots.length * 380);
+    }, land);
+
+    // The name and portrait shift slightly against each other as the mouse moves
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $('top').addEventListener('pointermove', function (e) {
+        root.style.setProperty('--mx', (e.clientX / innerWidth * 2 - 1).toFixed(3));
+        root.style.setProperty('--my', (e.clientY / innerHeight * 2 - 1).toFixed(3));
+      });
+    }
+  }
+
   // Play each drawing once, when most of it is on screen
   if (root.classList.contains('motion')) {
     var seen = new IntersectionObserver(function (entries) {
