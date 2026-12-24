@@ -56,8 +56,10 @@
     if (!key) return;
     key.classList.add('down');
     setTimeout(function () { key.classList.remove('down'); }, 140);
-    key.click();
+    tone(e.key);
     var section = document.querySelector(key.hash);
+    if (location.hash !== key.hash) history.pushState(null, '', key.hash);
+    section.scrollIntoView();
     section.querySelector('h2').focus({ preventScroll: true });
   });
 
